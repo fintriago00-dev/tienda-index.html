@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Víveres Matías | Tu tienda de alimentos</title>
+<meta name="description" content="Víveres Matías: arroz, lácteos, carnes, frutas, bebidas y más. Arma tu pedido y retíralo en la tienda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#1d4d36; --verde2:#2f7a55; --sol:#f4b73a; --tomate:#d8452f;
+  --fondo:#f6f7f1; --papel:#ffffff; --texto:#1c2620; --suave:#5d6a62; --linea:#dfe4d9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5}
+h1,h2,h3,.logo{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;background:var(--verde);color:#fff}
+.barra{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.logo{font-size:1.6rem;font-weight:800;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--sol)}
+.buscar{flex:1;min-width:200px;position:relative}
+.buscar input{width:100%;padding:11px 16px;border-radius:999px;border:2px solid transparent;font:inherit;background:#fff;color:var(--texto)}
+.buscar input:focus{outline:none;border-color:var(--sol)}
+.btn-carrito{background:var(--sol);color:var(--texto);padding:10px 18px;border-radius:999px;font-weight:700;display:flex;gap:8px;align-items:center}
+.btn-carrito b{background:var(--verde);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+
+.hero{background:var(--verde);color:#fff;padding:36px 16px 54px}
+.hero-in{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800}
+.hero p{margin:14px 0 22px;font-size:1.1rem;max-width:46ch;color:#dbe9df}
+.cta{background:var(--sol);color:var(--texto);padding:13px 26px;border-radius:12px;font-weight:700;font-size:1.05rem;text-decoration:none;display:inline-block}
+
+main{max-width:1100px;margin:-26px auto 0;padding:0 16px 40px}
+.panel{background:var(--papel);border-radius:18px;padding:16px;border:1px solid var(--linea)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--fondo);border:1.5px solid var(--linea);padding:8px 14px;border-radius:999px;font-weight:600;color:var(--texto)}
+.chip[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.resumen{margin:18px 2px 10px;color:var(--suave);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.card .em{font-size:3.2rem;text-align:center;background:var(--fondo);border-radius:12px;padding:10px 0}
+.card h3{font-size:1.15rem;margin-top:6px}
+.card .cat{font-size:.85rem;color:var(--suave)}
+.card .precio{font-family:"Baloo 2";font-size:1.5rem;font-weight:800;color:var(--verde)}
+.card .precio small{font-size:.85rem;color:var(--suave);font-weight:600;font-family:Nunito}
+.tag{position:absolute;top:10px;left:10px;background:var(--tomate);color:#fff;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.add{margin-top:auto;background:var(--verde2);color:#fff;padding:10px;border-radius:10px;font-weight:700}
+.add:hover{background:var(--verde)}
+.vacio{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--suave)}
+
+.cajon{position:fixed;inset:0 0 0 auto;width:min(400px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.18)}
+.cajon.abierto{transform:none}
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}
+.velo.on{display:block}
+.cajon header{position:static;display:flex;justify-content:space-between;align-items:center;padding:16px}
+.cajon header h2{font-size:1.4rem}
+.cerrar{background:transparent;color:#fff;font-size:1.6rem;line-height:1}
+.lista{flex:1;overflow:auto;padding:12px 16px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linea)}
+.item .em{font-size:1.8rem}
+.item small{color:var(--suave)}
+.cant{display:flex;align-items:center;gap:8px}
+.cant button{width:28px;height:28px;border-radius:8px;background:var(--fondo);border:1px solid var(--linea);font-weight:700}
+.pie{padding:16px;border-top:1px solid var(--linea);display:grid;gap:10px}
+.total{display:flex;justify-content:space-between;font-family:"Baloo 2";font-size:1.5rem;font-weight:800}
+.nota{font-size:.9rem;color:var(--suave)}
+.wa{background:#25a244;color:#fff;padding:13px;border-radius:12px;font-weight:700;text-align:center;text-decoration:none;display:block}
+.wa[aria-disabled="true"]{background:#9aa79f;pointer-events:none}
+.vaciar{background:transparent;color:var(--tomate);font-weight:700}
+
+.info{background:var(--verde);color:#fff;padding:34px 16px}
+.info-in{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.info h2{font-size:1.4rem;margin-bottom:8px;color:var(--sol)}
+.info p{color:#dbe9df}
+footer{background:#143826;color:#b8cdbf;text-align:center;padding:16px;font-size:.9rem}
+
+
+/* ===== Fiados ===== */
+.btn-fiados{background:transparent;color:#fff;border:2px solid var(--sol);padding:8px 16px;border-radius:999px;font-weight:700}
+.fpanel{position:fixed;inset:0;z-index:60;background:var(--fondo);overflow:auto}
+.fpanel[hidden]{display:none}
+.fh{background:var(--verde);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;z-index:2}
+.fh h2{font-size:1.5rem}
+.fcont{max-width:640px;margin:auto;padding:16px;display:grid;gap:14px}
+.fcard{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px;display:grid;gap:10px}
+.fcard input,.fcard select{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--linea);font:inherit}
+.fcard input:focus{outline:none;border-color:var(--verde2)}
+.fcard h3{font-size:1.2rem}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+.fila>*{flex:1;min-width:140px}
+.big{font-family:"Baloo 2";font-size:2.2rem;font-weight:800;color:var(--tomate)}
+.ok{color:var(--verde2)}
+.err{color:var(--tomate);font-weight:700;min-height:1.2em}
+.cli{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700;color:var(--texto)}
+.cli span:last-child{font-family:"Baloo 2";font-size:1.2rem;color:var(--tomate)}
+.cli span.cero{color:var(--verde2)}
+.mov{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.mov small{color:var(--suave);display:block}
+.mov .f{color:var(--tomate);font-weight:700}
+.mov .a{color:var(--verde2);font-weight:700}
+.sec{background:var(--fondo);border:1.5px solid var(--linea);padding:10px 14px;border-radius:10px;font-weight:700;color:var(--texto);text-align:center;text-decoration:none;display:block}
+.peligro{background:transparent;color:var(--tomate);font-weight:700;padding:8px}
+
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="barra">
+    <a class="logo" href="#"><span>🛒</span>Víveres <span>Matías</span></a>
+    <div class="buscar">
+      <input id="q" type="search" placeholder="Busca un producto: arroz, leche, pollo..." aria-label="Buscar productos">
+    </div>
+    <button class="btn-carrito" id="abrir" aria-label="Abrir carrito">Mi pedido <b id="n">0</b></button>
+    <button class="btn-fiados" id="abrirF">Fiados</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Todo para tu mesa, en un solo lugar.</h1>
+      <p>Arma tu lista, envíala por WhatsApp y retira tu pedido en la tienda.</p>
+      <a class="cta" href="#catalogo">Ver productos</a>
+    </div>
+  </div>
+</section>
+
+<main id="catalogo">
+  <div class="panel">
+    <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+  </div>
+  <p class="resumen" id="resumen" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="info" id="contacto">
+  <div class="info-in">
+    <div><h2>Retiro en tienda</h2><p>Haz tu pedido por WhatsApp y pasa a recogerlo. No hacemos entregas a domicilio.</p></div>
+    <div><h2>Horario</h2><p>Lunes a sábado: 7:00 a 20:00<br>Domingo: 8:00 a 14:00</p></div>
+    <div><h2>Dónde estamos</h2><p>Calle Salinas y Raymundo Aveiga.<br>WhatsApp: 099 9300 0317</p></div>
+  </div>
+</section>
+<footer>© 2026 Víveres Matías. Proyecto académico.</footer>
+
+<section class="fpanel" id="fp" hidden aria-label="Control de fiados">
+  <header class="fh"><h2>Fiados</h2><button class="cerrar" id="fcerrar" aria-label="Cerrar fiados">×</button></header>
+  <div class="fcont" id="fcont"></div>
+</section>
+
+<div class="velo" id="velo"></div>
+<aside class="cajon" id="cajon" aria-label="Carrito">
+  <header><h2>Mi pedido</h2><button class="cerrar" id="cerrar" aria-label="Cerrar">×</button></header>
+  <div class="lista" id="lista"></div>
+  <div class="pie">
+    <div class="total"><span>Total</span><span id="total">$0,00</span></div>
+    <p class="nota">Retiro en tienda. El pago se hace al recoger.</p>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
+    <button class="vaciar" id="vaciar">Vaciar pedido</button>
+  </div>
+</aside>
+
+<script>
+// ====== CONFIGURACIÓN: cambia el número (código de país + número, sin + ni espacios) ======
+const WHATSAPP = "593999999999";
+
+// ====== PRODUCTOS: agrega, quita o edita aquí ======
+const PRODUCTOS = [
+  {id:1, nombre:"Arroz (libra)", cat:"Granos", precio:0.65, em:"🍚"},
+  {id:2, nombre:"Fideo tallarín", cat:"Granos", precio:1.4, em:"🍝"},
+  {id:3, nombre:"Lenteja (libra)", cat:"Granos", precio:1.1, em:"🫘"},
+  {id:4, nombre:"Avena Quaker", cat:"Granos", precio:0.75, em:"🥣"},
+  {id:5, nombre:"Leche entera 1 L", cat:"Lácteos y huevos", precio:1.15, em:"🥛"},
+  {id:6, nombre:"Queso fresco", cat:"Lácteos y huevos", precio:3.2, em:"🧀"},
+  {id:7, nombre:"Huevos (cubeta de 30)", cat:"Lácteos y huevos", precio:3.6, em:"🥚"},
+  {id:9, nombre:"Pollo entero (kg)", cat:"Carnes", precio:3.9, em:"🍗"},
+  {id:10, nombre:"Carne molida (kg)", cat:"Carnes", precio:5.5, em:"🥩"},
+  {id:11, nombre:"Salchicha 500 g", cat:"Carnes", precio:2.6, em:"🌭"},
+  {id:12, nombre:"Atún en lata", cat:"Carnes", precio:1.4, em:"🐟"},
+  {id:13, nombre:"Plátano verde (docena)", cat:"Frutas y verduras", precio:1.5, em:"🍌"},
+  {id:14, nombre:"Tomate (kg)", cat:"Frutas y verduras", precio:1.2, em:"🍅"},
+  {id:15, nombre:"Cebolla colorada (kg)", cat:"Frutas y verduras", precio:1.0, em:"🧅"},
+  {id:16, nombre:"Naranja (funda)", cat:"Frutas y verduras", precio:2.0, em:"🍊"},
+  {id:17, nombre:"Gaseosa 3 L", cat:"Bebidas", precio:2.75, em:"🥤"},
+  {id:18, nombre:"Agua 600 ml", cat:"Bebidas", precio:0.5, em:"💧"},
+  {id:19, nombre:"Jugo de naranja 1 L", cat:"Bebidas", precio:1.8, em:"🧃"},
+  {id:20, nombre:"Café molido 200 g", cat:"Bebidas", precio:3.4, em:"☕"},
+  {id:21, nombre:"Papas fritas", cat:"Snacks y dulces", precio:0.75, em:"🍟"},
+  {id:22, nombre:"Galletas de sal", cat:"Snacks y dulces", precio:0.6, em:"🍪"},
+  {id:23, nombre:"Chocolate en barra", cat:"Snacks y dulces", precio:1.25, em:"🍫"},
+  {id:24, nombre:"Detergente 1 kg", cat:"Limpieza", precio:3.1, em:"🧼"},
+  {id:25, nombre:"Papel higiénico (4 u)", cat:"Limpieza", precio:1.9, em:"🧻"},
+  {id:26, nombre:"Aceite 1 L", cat:"Despensa", precio:2.4, em:"🫒"},
+  {id:27, nombre:"Azúcar 2 kg", cat:"Despensa", precio:2.2, em:"🧂"},
+  {id:28, nombre:"Sal 1 kg", cat:"Despensa", precio:0.7, em:"🧂"}
+];
+
+const $ = id => document.getElementById(id);
+const dinero = n => "$" + n.toFixed(2).replace(".", ",");
+const quitaTildes = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+let categoria = "Todos";
+let carrito = {};
+try { carrito = JSON.parse(localStorage.getItem("matias_carrito")) || {}; } catch(e) { carrito = {}; }
+
+// ----- Categorías -----
+const cats = ["Todos", ...new Set(PRODUCTOS.map(p => p.cat))];
+$("chips").innerHTML = cats.map(c =>
+  `<button class="chip" data-c="${c}" aria-pressed="${c === categoria}">${c}</button>`).join("");
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  categoria = b.dataset.c;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  pintar();
+});
+$("q").addEventListener("input", pintar);
+
+// ----- Catálogo con buscador -----
+function pintar() {
+  const t = quitaTildes($("q").value.trim());
+  const lista = PRODUCTOS.filter(p =>
+    (categoria === "Todos" || p.cat === categoria) &&
+    (!t || quitaTildes(p.nombre + " " + p.cat).includes(t)));
+  $("resumen").textContent = lista.length + (lista.length === 1 ? " producto" : " productos");
+  $("grid").innerHTML = lista.length ? lista.map(p => `
+    <article class="card">
+      <div class="em" aria-hidden="true">${p.em}</div>
+      <h3>${p.nombre}</h3>
+      <span class="cat">${p.cat}</span>
+      <div class="precio">${dinero(p.precio)}</div>
+      <button class="add" data-id="${p.id}">Agregar al pedido</button>
+    </article>`).join("")
+    : '<p class="vacio">No encontramos ese producto. Prueba con otra palabra o elige "Todos".</p>';
+}
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".add"); if (!b) return;
+  mover(+b.dataset.id, 1);
+  b.textContent = "Agregado ✓";
+  setTimeout(() => b.textContent = "Agregar al pedido", 900);
+});
+
+// ----- Carrito -----
+function mover(id, d) {
+  carrito[id] = (carrito[id] || 0) + d;
+  if (carrito[id] <= 0) delete carrito[id];
+  try { localStorage.setItem("matias_carrito", JSON.stringify(carrito)); } catch(e) {}
+  pintarCarrito();
+}
+function pintarCarrito() {
+  const ids = Object.keys(carrito).map(Number);
+  let total = 0, unidades = 0;
+  $("lista").innerHTML = ids.length ? ids.map(id => {
+    const p = PRODUCTOS.find(x => x.id === id), c = carrito[id];
+    total += p.precio * c; unidades += c;
+    return `<div class="item">
+      <span class="em" aria-hidden="true">${p.em}</span>
+      <div><strong>${p.nombre}</strong><br><small>${dinero(p.precio)} c/u</small></div>
+      <div class="cant">
+        <button data-id="${id}" data-d="-1" aria-label="Quitar uno">−</button>
+        <span>${c}</span>
+        <button data-id="${id}" data-d="1" aria-label="Agregar uno">+</button>
+      </div></div>`;
+  }).join("") : '<p class="vacio">Tu pedido está vacío. Agrega productos del catálogo.</p>';
+  $("n").textContent = unidades;
+  $("total").textContent = dinero(total);
+
+  const wa = $("wa");
+  if (!ids.length) { wa.setAttribute("aria-disabled", "true"); wa.href = "#"; return; }
+  wa.removeAttribute("aria-disabled");
+  const lineas = ids.map(id => {
+    const p = PRODUCTOS.find(x => x.id === id);
+    return `• ${carrito[id]} x ${p.nombre} = ${dinero(p.precio * carrito[id])}`;
+  });
+  const msg = "Hola, quiero hacer este pedido en Víveres Matías (retiro en tienda):\n" +
+    lineas.join("\n") + "\nTotal: " + dinero(total);
+  wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+}
+$("lista").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  mover(+b.dataset.id, +b.dataset.d);
+});
+$("vaciar").addEventListener("click", () => { carrito = {}; mover(0, 0); });
+
+// ----- Abrir / cerrar carrito -----
+const abrir = v => { $("cajon").classList.toggle("abierto", v); $("velo").classList.toggle("on", v); };
+$("abrir").onclick = () => abrir(true);
+$("cerrar").onclick = $("velo").onclick = () => abrir(false);
+document.addEventListener("keydown", e => { if (e.key === "Escape") abrir(false); });
+
+// =================== FIADOS (guardado en este navegador) ===================
+let F; try { F = JSON.parse(localStorage.getItem("matias_fiados")) || {pin:null, clientes:[]}; } catch(e) { F = {pin:null, clientes:[]}; }
+const guardarF = () => { try { localStorage.setItem("matias_fiados", JSON.stringify(F)); } catch(e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const saldo = c => c.movs.reduce((s, m) => s + (m.t === "fiado" ? m.m : -m.m), 0);
+const monto = v => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0; };
+const fecha = iso => new Date(iso).toLocaleString("es-EC", {dateStyle:"short", timeStyle:"short"});
+const telWA = t => { let d = String(t || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "593" + d.slice(1); return d; };
+let fsel = null, fdesbloq = false, fconfirma = false;
+
+function fRender() {
+  const el = $("fcont");
+  if (!fdesbloq) {
+    el.innerHTML = `<form class="fcard" id="fpin">
+      <h3>${F.pin ? "Ingresa tu PIN" : "Crea un PIN de 4 a 6 números"}</h3>
+      <p class="nota">${F.pin ? "Solo el dueño debe ver esta sección." : "Lo usarás cada vez que abras los fiados."}</p>
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="6" autocomplete="off" aria-label="PIN" required>
+      <button class="add" type="submit">${F.pin ? "Entrar" : "Guardar PIN y entrar"}</button>
+      <p class="err" id="perr"></p></form>`;
+    return;
+  }
+  if (fsel === null) return fLista();
+  fCliente();
+}
+
+function fLista() {
+  const total = F.clientes.reduce((s, c) => s + Math.max(saldo(c), 0), 0);
+  $("fcont").innerHTML = `
+    <div class="fcard"><span class="nota">Total que te deben</span><div class="big">${dinero(total)}</div>
+      <span class="nota">${F.clientes.length} clientes registrados</span></div>
+    <form class="fcard" id="fnuevo"><h3>Nuevo cliente</h3>
+      <div class="fila"><input id="cn" placeholder="Nombre" required maxlength="40" aria-label="Nombre del cliente">
+      <input id="ct" placeholder="WhatsApp (opcional)" inputmode="tel" maxlength="15" aria-label="WhatsApp del cliente"></div>
+      <button class="add" type="submit">Agregar cliente</button></form>
+    <input id="fbusca" type="search" placeholder="Buscar cliente..." aria-label="Buscar cliente" style="padding:11px 14px;border-radius:10px;border:1.5px solid var(--linea);font:inherit;width:100%">
+    <div id="flistado" style="display:grid;gap:8px"></div>
+    <div class="fcard"><h3>Respaldo</h3><p class="nota">Descarga una copia de vez en cuando para no perder el registro si se borra el navegador.</p>
+      <div class="fila"><button class="sec" data-act="excel">Descargar Excel (CSV)</button>
+      <button class="sec" data-act="backup">Guardar respaldo</button></div>
+      <label class="sec" style="cursor:pointer">Restaurar respaldo<input type="file" id="frest" accept=".json" hidden></label>
+      <button class="peligro" data-act="cambiapin">Cambiar PIN</button></div>`;
+  pintaClientes("");
+}
+
+function pintaClientes(q) {
+  const t = quitaTildes(q.trim());
+  const l = F.clientes.filter(c => !t || quitaTildes(c.nombre).includes(t)).sort((a, b) => saldo(b) - saldo(a));
+  $("flistado").innerHTML = l.length ? l.map(c => { const s = saldo(c);
+    return `<button class="cli" data-act="cli" data-id="${c.id}"><span>${esc(c.nombre)}</span><span class="${s <= 0 ? "cero" : ""}">${dinero(s)}</span></button>`; }).join("")
+    : `<p class="nota" style="text-align:center;padding:14px">${F.clientes.length ? "No hay clientes con ese nombre." : "Aún no hay clientes. Agrega el primero arriba."}</p>`;
+}
+
+function fCliente() {
+  const c = F.clientes.find(x => x.id === fsel);
+  if (!c) { fsel = null; return fLista(); }
+  const s = saldo(c), t = telWA(c.tel);
+  const msg = `Hola ${c.nombre}, te recordamos que tienes un saldo pendiente de ${dinero(s)} en Víveres Matías. ¡Gracias!`;
+  $("fcont").innerHTML = `
+    <button class="sec" data-act="volver">← Volver a clientes</button>
+    <div class="fcard"><h3>${esc(c.nombre)}</h3><span class="nota">${c.tel ? "WhatsApp: " + esc(c.tel) : "Sin WhatsApp"}</span>
+      <div class="big ${s <= 0 ? "ok" : ""}">${dinero(s)}</div><span class="nota">${s > 0 ? "Saldo pendiente" : "Sin deuda"}</span>
+      ${t && s > 0 ? `<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${t}?text=${encodeURIComponent(msg)}">Enviar recordatorio por WhatsApp</a>` : ""}</div>
+    <form class="fcard" id="ffiado"><h3>Registrar fiado</h3>
+      <input id="fd" placeholder="¿Qué se llevó? (ej. arroz, aceite)" maxlength="80" aria-label="Detalle del fiado">
+      <input id="fm" placeholder="Valor $" inputmode="decimal" required aria-label="Valor del fiado">
+      <button class="add" type="submit">Anotar fiado</button></form>
+    <form class="fcard" id="fabono"><h3>Registrar abono</h3>
+      <input id="am" placeholder="Valor que pagó $" inputmode="decimal" required aria-label="Valor del abono">
+      <button class="add" type="submit" style="background:var(--verde)">Anotar abono</button></form>
+    <div class="fcard"><h3>Historial</h3>
+      ${c.movs.length ? c.movs.slice().reverse().map(m => `<div class="mov"><div>${m.t === "fiado" ? "Fiado" : "Abono"}${m.d ? ": " + esc(m.d) : ""}<small>${fecha(m.f)}</small></div><span class="${m.t === "fiado" ? "f" : "a"}">${m.t === "fiado" ? "+" : "−"}${dinero(m.m)}</span></div>`).join("") : '<p class="nota">Aún no hay movimientos.</p>'}
+      ${c.movs.length ? '<button class="peligro" data-act="deshacer">Deshacer último movimiento</button>' : ""}
+      <button class="peligro" data-act="eliminar">${fconfirma ? "Toca otra vez para eliminar al cliente" : "Eliminar cliente"}</button></div>`;
+}
+
+function descarga(nombre, texto, tipo) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto], {type: tipo}));
+  a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+}
+const hoy = () => new Date().toISOString().slice(0, 10);
+
+$("fcont").addEventListener("submit", e => {
+  e.preventDefault();
+  const id = e.target.id;
+  if (id === "fpin") {
+    const v = $("pin").value.trim();
+    if (!/^\d{4,6}$/.test(v)) { $("perr").textContent = "El PIN debe tener de 4 a 6 números."; return; }
+    if (!F.pin) { F.pin = v; guardarF(); }
+    else if (v !== F.pin) { $("perr").textContent = "PIN incorrecto."; return; }
+    fdesbloq = true; fRender();
+  } else if (id === "fnuevo") {
+    F.clientes.push({id: Date.now(), nombre: $("cn").value.trim(), tel: $("ct").value.trim(), movs: []});
+    guardarF(); fRender();
+  } else if (id === "ffiado" || id === "fabono") {
+    const c = F.clientes.find(x => x.id === fsel);
+    const m = monto($(id === "ffiado" ? "fm" : "am").value);
+    if (!c || !m) return;
+    c.movs.push({f: new Date().toISOString(), t: id === "ffiado" ? "fiado" : "abono", m, d: id === "ffiado" ? $("fd").value.trim() : ""});
+    guardarF(); fRender();
+  }
+});
+$("fcont").addEventListener("input", e => { if (e.target.id === "fbusca") pintaClientes(e.target.value); });
+$("fcont").addEventListener("change", e => {
+  if (e.target.id !== "frest" || !e.target.files[0]) return;
+  const r = new FileReader();
+  r.onload = () => { try { const d = JSON.parse(r.result);
+      if (!Array.isArray(d.clientes)) throw 0;
+      F = {pin: F.pin, clientes: d.clientes}; guardarF(); fRender();
+    } catch(x) { alert("Ese archivo no es un respaldo válido."); } };
+  r.readAsText(e.target.files[0]);
+});
+$("fcont").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act, c = F.clientes.find(x => x.id === fsel);
+  if (a === "cli") { fsel = +b.dataset.id; fconfirma = false; fRender(); }
+  else if (a === "volver") { fsel = null; fconfirma = false; fRender(); }
+  else if (a === "deshacer" && c) { c.movs.pop(); guardarF(); fRender(); }
+  else if (a === "eliminar" && c) {
+    if (!fconfirma) { fconfirma = true; fRender(); return; }
+    F.clientes = F.clientes.filter(x => x.id !== c.id); fsel = null; fconfirma = false; guardarF(); fRender();
+  }
+  else if (a === "backup") descarga("respaldo-fiados-" + hoy() + ".json", JSON.stringify({clientes: F.clientes}), "application/json");
+  else if (a === "excel") {
+    const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const filas = [["Cliente","Fecha","Tipo","Detalle","Monto","Saldo del cliente"]];
+    F.clientes.forEach(c => c.movs.forEach(m => filas.push([c.nombre, fecha(m.f), m.t, m.d, (m.t === "fiado" ? "" : "-") + m.m.toFixed(2), saldo(c).toFixed(2)])));
+    descarga("fiados-" + hoy() + ".csv", "\uFEFF" + filas.map(f => f.map(q).join(";")).join("\n"), "text/csv");
+  }
+  else if (a === "cambiapin") { F.pin = null; guardarF(); fdesbloq = false; fRender(); }
+});
+$("abrirF").onclick = () => { $("fp").hidden = false; fdesbloq = false; fsel = null; fRender(); };
+$("fcerrar").onclick = () => { $("fp").hidden = true; fdesbloq = false; fsel = null; };
+
+pintar();
+pintarCarrito();
+</script>
+</body>
+</html>
